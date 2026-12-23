@@ -86,7 +86,7 @@ Copy `.env.example` to `.env`, fill in what you need and run `docker compose up 
 docker compose --profile n8n up
 ```
 
-The workflow is imported and published automatically. The editor is at <http://localhost:5678> (n8n asks you to create a local owner account), the form endpoint is `POST /webhook/lead`. It uses its own table and its own test mailbox, `n8n@example.test`. The Telegram trigger is switched off until you add a separate bot and a public HTTPS address.
+The workflow is imported and published automatically. The first start can take two or three minutes. The editor is at <http://localhost:5678> (n8n asks you to create a local owner account), the form endpoint is `POST /webhook/lead`. It uses its own table and its own test mailbox, `n8n@example.test`. The Telegram trigger is switched off until you add a separate bot and a public HTTPS address.
 
 | | n8n | Own code |
 |---|---|---|
@@ -121,5 +121,6 @@ Node 24 or newer is required for the frontend tests. The smoke test needs a runn
 
 - The mock knows a few dozen keywords in five languages. It is there to show the process, not the quality of an LLM.
 - Classification quality has not been measured on real requests yet.
+- The Telegram branch of the n8n version has not been run against a real bot.
 - Attachments are not read. A Telegram message without text gets a request to describe the task.
 - If the worker is killed right after a message is sent, that message can be sent twice.
