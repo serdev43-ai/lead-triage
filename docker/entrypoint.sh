@@ -13,4 +13,10 @@ if [ -z "$APP_KEY" ]; then
     export APP_KEY
 fi
 
+# Settings come from the environment, so they are cached at start and not at build time.
+if [ "$1" = "php-fpm" ]; then
+    php artisan config:cache --quiet
+    php artisan route:cache --quiet
+fi
+
 exec "$@"

@@ -10,6 +10,8 @@ RUN apk add --no-cache libpq libzip \
  && apk add --no-cache --virtual .build $PHPIZE_DEPS postgresql-dev libzip-dev \
  && docker-php-ext-install -j"$(nproc)" pdo_pgsql pcntl zip \
  && apk del .build
+# The code inside an image never changes, so opcache does not have to check the files.
+RUN printf 'opcache.validate_timestamps=0\nopcache.memory_consumption=128\nexpose_php=0\n' > /usr/local/etc/php/conf.d/app.ini
 WORKDIR /app
 COPY --from=vendor --chown=www-data:www-data /app /app
 COPY docker/entrypoint.sh /usr/local/bin/app-entrypoint

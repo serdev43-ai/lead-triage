@@ -51,7 +51,7 @@ class MockClassifier implements LeadClassifier
             'type' => $type,
             'urgency' => $urgency,
             'language' => $this->language($lower),
-            'summary' => mb_strimwidth(preg_replace('/\s+/u', ' ', $text), 0, 200, '…'),
+            'summary' => mb_strimwidth(trim(preg_replace('/\s+/u', ' ', $lead->body)), 0, 200, '…'),
             'contacts' => [
                 'name' => $lead->sender_name,
                 'email' => $email[0] ?? $lead->sender_email,
