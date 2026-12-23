@@ -1,0 +1,127 @@
+name: lead-triage
+
+x-backend: &backend
+  image: lead-triage-backend
+  restart: unless-stopped
+  environment: &backend-env
+    APP_NAME: Lead Triage
+    APP_ENV: ${APP_ENV:-production}
+    APP_DEBUG: ${APP_DEBUG:-false}
+    APP_KEY: ${APP_KEY:-}
+    APP_URL: ${APP_URL:-http://localhost:8088}
+    DEMO_MODE: ${DEMO_MODE:-true}
+    ADMIN_EMAIL: ${ADMIN_EMAIL:-manager@example.test}
+    ADMIN_PASSWORD: ${ADMIN_PASSWORD:-demo-password}
+    LOG_CHANNEL: stderr
+    LOG_LEVEL: ${LOG_LEVEL:-info}
+    DB_CONNECTION: pgsql
+    DB_HOST: db
+    DB_DATABASE: lead_triage
+    DB_USERNAME: lead_triage
+    DB_PASSWORD: ${DB_PASSWORD:-lead_triage}
+    REDIS_CLIENT: predis
+    REDIS_HOST: redis
+    QUEUE_CONNECTION: redis
+    CACHE_STORE: redis
+    SESSION_DRIVER: redis
+    LLM_DRIVER: ${LLM_DRIVER:-mock}
+    ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+    ANTHROPIC_MODEL: ${ANTHROPIC_MODEL:-claude-opus-5-6}
+    TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN:-}
+    TELEGRAM_MANAGER_CHAT_ID: ${TELEGRAM_MANAGER_CHAT_ID:-}
+    TELEGRAM_MODE: ${TELEGRAM_MODE:-polling}
+    TELEGRAM_WEBHOOK_SECRET: ${TELEGRAM_WEBHOOK_SECRET:-}
+    IMAP_HOST: ${IMAP_HOST:-greenmail}
+    IMAP_PORT: ${IMAP_PORT:-3143}
+    IMAP_ENCRYPTION: ${IMAP_ENCRYPTION:-}
+    IMAP_USERNAME: ${IMAP_USERNAME:-leads@example.test}
+    IMAP_PASSWORD: ${IMAP_PASSWORD:-demo}
+    MAIL_MAILER: smtp
+    MAIL_HOST: ${SMTP_HOST:-greenmail}
+    MAIL_PORT: ${SMTP_PORT:-3025}
+    MAIL_USERNAME: ${SMTP_USERNAME:-leads@example.test}
+    MAIL_PASSWORD: ${SMTP_PASSWORD:-demo}
+    MAIL_FROM_ADDRESS: ${MAIL_FROM_ADDRESS:-leads@example.test}
+    MAIL_FROM_NAME: ${MAIL_FROM_NAME:-Northwind Studio}
+  volumes:
+    - app-state:/state
+  depends_on: &after-setup
+    setup:
+      condition: service_completed_successfully
+
+services:
+  # One-shot: migrations, panel user and demo data. Everything else waits for it.
+  setup:
+    <<: *backend
+    build:
+      context: .
+      dockerfile: docker/backend.Dockerfile
+    restart: "no"
+    command: php artisan app:setup
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  app:
+    <<: *backend
+
+  worker:
+    <<: *backend
+    user: www-data
+    command: php artisan queue:work redis --tries=5 --timeout=150 --max-time=3600
+    stop_grace_period: 160s
+
+  scheduler:
+    <<: *backend
+    user: www-data
+    command: php artisan schedule:work
+
+  web:
+    build:
+      context: .
+      dockerfile: docker/web.Dockerfile
+    image: lead-triage-web
+    restart: unless-stopped
+    depends_on:
+      - app
+    ports:
+      - "127.0.0.1:${APP_PORT:-8088}:80"
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1/up"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: lead_triage
+      POSTGRES_USER: lead_triage
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-lead_triage}
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U lead_triage -h 127.0.0.1"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  redis:
+    image: redis:8-alpine
+    restart: unless-stopped
+    command: redis-server --appendonly yes
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  app-state:
+  db-data:
+  redis-data:
