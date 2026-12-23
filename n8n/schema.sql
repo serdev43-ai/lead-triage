@@ -1,0 +1,25 @@
+-- Table of the n8n version. Separate from the main application on purpose.
+CREATE TABLE IF NOT EXISTS n8n_leads (
+    id             bigserial PRIMARY KEY,
+    source         text NOT NULL,
+    external_id    text NOT NULL,
+    status         text NOT NULL DEFAULT 'received',
+    sender_name    text,
+    sender_email   text,
+    chat_id        text,
+    subject        text,
+    body           text NOT NULL,
+    is_automated   boolean NOT NULL DEFAULT false,
+    type           text,
+    urgency        text,
+    language       text,
+    summary        text,
+    contacts       jsonb,
+    attempts       integer,
+    review_reason  text,
+    taken_by       text,
+    taken_at       timestamptz,
+    snoozed_until  timestamptz,
+    received_at    timestamptz NOT NULL DEFAULT now(),
+    UNIQUE (source, external_id)
+);
