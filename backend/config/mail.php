@@ -45,7 +45,11 @@ return [
             'port' => env('MAIL_PORT', 2525),
             'username' => env('MAIL_USERNAME'),
             'password' => env('MAIL_PASSWORD'),
-            'timeout' => null,
+            // The bundled test server has a self-signed certificate and works without TLS.
+            // Any other server must encrypt the connection, otherwise nothing is sent.
+            'auto_tls' => env('MAIL_HOST') !== 'greenmail',
+            'require_tls' => env('MAIL_HOST') !== 'greenmail',
+            'timeout' => 20,
             'local_domain' => env('MAIL_EHLO_DOMAIN', parse_url((string) env('APP_URL', 'http://localhost'), PHP_URL_HOST)),
         ],
 

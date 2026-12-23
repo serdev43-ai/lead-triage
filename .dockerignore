@@ -8,3 +8,6 @@
 **/.phpunit*
 docs
 n8n
+backend/bootstrap/cache/*.php
+backend/storage/logs/*
+backend/storage/framework/**/*.php
