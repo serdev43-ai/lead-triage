@@ -2,7 +2,9 @@
 
 namespace App\Console\Commands;
 
+use App\Models\Lead;
 use App\Models\User;
+use Database\Seeders\DemoSeeder;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\Hash;
 
@@ -10,7 +12,7 @@ class SetupCommand extends Command
 {
     protected $signature = 'app:setup';
 
-    protected $description = 'Prepare the installation: migrations and the panel user (safe to repeat)';
+    protected $description = 'Prepare the installation: migrations, the panel user and demo data (safe to repeat)';
 
     public function handle(): int
     {
@@ -21,6 +23,10 @@ class SetupCommand extends Command
             ['email' => config('leads.admin.email')],
             ['name' => 'Manager', 'password' => Hash::make(config('leads.admin.password'))],
         );
+
+        if (config('leads.demo_mode') && Lead::doesntExist()) {
+            $this->call('db:seed', ['--class' => DemoSeeder::class, '--force' => true]);
+        }
 
         return self::SUCCESS;
     }
