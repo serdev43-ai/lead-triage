@@ -90,7 +90,7 @@ The workflow is imported and published automatically. The editor is at <http://l
 
 | | n8n | Own code |
 |---|---|---|
-| Size here | 33 nodes, 8 of them with JavaScript | about 1,900 lines of PHP plus the panel |
+| Size here | 32 nodes, 7 of them with JavaScript | about 1,900 lines of PHP plus the panel |
 | Changing a step | drag, connect, publish | edit, test, deploy |
 | Seeing what happened | every run is visible on the canvas | event history in the lead card, logs |
 | Automated tests | none for single nodes, only end to end | 45 backend and 9 frontend tests on every push |
