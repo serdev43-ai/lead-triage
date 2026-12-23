@@ -22,6 +22,8 @@ x-backend: &backend
     REDIS_CLIENT: predis
     REDIS_HOST: redis
     QUEUE_CONNECTION: redis
+    # Must be longer than the worker timeout, otherwise a slow job would run twice.
+    REDIS_QUEUE_RETRY_AFTER: 200
     CACHE_STORE: redis
     SESSION_DRIVER: redis
     LLM_DRIVER: ${LLM_DRIVER:-mock}
