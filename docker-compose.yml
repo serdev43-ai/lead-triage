@@ -33,6 +33,9 @@ x-backend: &backend
     TELEGRAM_MANAGER_CHAT_ID: ${TELEGRAM_MANAGER_CHAT_ID:-}
     TELEGRAM_MODE: ${TELEGRAM_MODE:-polling}
     TELEGRAM_WEBHOOK_SECRET: ${TELEGRAM_WEBHOOK_SECRET:-}
+    MANAGER_LOCALE: ${MANAGER_LOCALE:-en}
+    MANAGER_TIMEZONE: ${MANAGER_TIMEZONE:-Europe/Kyiv}
+    SNOOZE_MINUTES: ${SNOOZE_MINUTES:-60}
     IMAP_HOST: ${IMAP_HOST:-greenmail}
     IMAP_PORT: ${IMAP_PORT:-3143}
     IMAP_ENCRYPTION: ${IMAP_ENCRYPTION:-}
@@ -79,6 +82,34 @@ services:
     <<: *backend
     user: www-data
     command: php artisan schedule:work
+
+  telegram:
+    <<: *backend
+    user: www-data
+    command: php artisan telegram:poll
+    stop_grace_period: 40s
+
+  mail:
+    <<: *backend
+    user: www-data
+    command: php artisan mail:poll
+    depends_on:
+      setup:
+        condition: service_completed_successfully
+      greenmail:
+        condition: service_started
+
+  # Local test mailbox (SMTP + IMAP). Nothing leaves this machine.
+  greenmail:
+    image: greenmail/standalone:2.1.18
+    restart: unless-stopped
+    environment:
+      JAVA_OPTS: -Xmx128m -Djava.net.preferIPv4Stack=true
+      GREENMAIL_OPTS: >-
+        -Dgreenmail.setup.test.smtp -Dgreenmail.setup.test.imap
+        -Dgreenmail.hostname=0.0.0.0
+        -Dgreenmail.users=leads:demo@example.test
+        -Dgreenmail.users.login=email
 
   web:
     build:
