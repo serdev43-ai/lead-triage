@@ -4,6 +4,8 @@
 
 Requests from a website form, email and Telegram land in one list. An LLM sorts them, the client gets a reply in their own language within seconds, and a manager is alerted only when something is urgent.
 
+**[Live demo](https://serdev43-ai.github.io/lead-triage/)**: in your browser, no installation. The same screens and rules on invented leads; the free rules sort them, not Claude, and nothing is sent.
+
 ![Lead list with an open lead](docs/screenshots/leads.jpg)
 
 ## The problem

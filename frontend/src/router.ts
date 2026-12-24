@@ -1,4 +1,4 @@
-import { createRouter, createWebHistory } from 'vue-router'
+import { createRouter, createWebHashHistory, createWebHistory } from 'vue-router'
 import { restoreSession, user } from './session'
 import ContactView from './views/ContactView.vue'
 import DemoView from './views/DemoView.vue'
@@ -7,7 +7,8 @@ import LoginView from './views/LoginView.vue'
 import StatsView from './views/StatsView.vue'
 
 export const router = createRouter({
-  history: createWebHistory(),
+  // GitHub Pages has no server that could answer any address with index.html.
+  history: import.meta.env.MODE === 'demo' ? createWebHashHistory() : createWebHistory(),
   routes: [
     { path: '/', redirect: '/leads' },
     { path: '/contact', component: ContactView, meta: { public: true } },

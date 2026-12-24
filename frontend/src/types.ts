@@ -8,6 +8,10 @@ export type LeadType = (typeof TYPES)[number]
 export type Urgency = (typeof URGENCIES)[number]
 export type Source = (typeof SOURCES)[number]
 
+export const LEAD_COLUMNS = [
+  'id', 'source', 'status', 'type', 'urgency', 'language', 'sender_name', 'sender_email', 'taken_by', 'received_at', 'taken_at', 'snoozed_until',
+] as const
+
 export interface LeadRow {
   id: number
   source: Source
