@@ -20,7 +20,8 @@ class TelegramPollCommand extends Command
 
     public function handle(TelegramClient $telegram, UpdateHandler $handler): int
     {
-        $this->trap([SIGTERM, SIGINT], function () {
+        // SIGQUIT: the php-fpm image tells Docker to stop containers with it.
+        $this->trap([SIGTERM, SIGINT, SIGQUIT], function () {
             $this->running = false;
         });
 

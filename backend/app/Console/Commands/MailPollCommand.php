@@ -22,7 +22,7 @@ class MailPollCommand extends Command
 
     public function handle(EmailReader $reader, LeadIntake $intake): int
     {
-        $this->trap([SIGTERM, SIGINT], function () {
+        $this->trap([SIGTERM, SIGINT, SIGQUIT], function () {
             $this->running = false;
         });
 
