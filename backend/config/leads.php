@@ -9,7 +9,7 @@ return [
     'llm' => [
         'driver' => env('LLM_DRIVER', 'mock'),
         'api_key' => env('ANTHROPIC_API_KEY'),
-        'model' => env('ANTHROPIC_MODEL', 'claude-opus-5-6'),
+        'model' => env('ANTHROPIC_MODEL', 'claude-haiku-5-5'),
         // Three attempts must fit into the worker timeout (150 s).
         'timeout' => 45,
     ],
