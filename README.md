@@ -1,5 +1,7 @@
 # Lead Triage
 
+[![CI](https://github.com/serdev43-ai/lead-triage/actions/workflows/ci.yml/badge.svg)](https://github.com/serdev43-ai/lead-triage/actions/workflows/ci.yml)
+
 [Українською](README.uk.md)
 
 Requests from a website form, email and Telegram land in one list. An LLM sorts them, the client gets a reply in their own language within seconds, and a manager is alerted only when something is urgent.
@@ -77,7 +79,7 @@ Stack: Laravel 13, PHP 8.4, Vue 3 + TypeScript, PostgreSQL 17, Redis 8, Docker C
 
 Copy `.env.example` to `.env`, fill in what you need and run `docker compose up -d` again. Each part can be switched separately.
 
-- **Claude:** `LLM_DRIVER=claude` and `ANTHROPIC_API_KEY`. The default model is `claude-opus-5-6`. It requires 30-day data retention on the Anthropic side, so set another model in `ANTHROPIC_MODEL` if that does not suit you.
+- **Claude:** `LLM_DRIVER=claude` and `ANTHROPIC_API_KEY`. The default model is `claude-haiku-5-5`, a cheap and fast model made for classification and extraction. Set another model in `ANTHROPIC_MODEL` if you need one.
 - **Telegram:** create a bot with @BotFather, set `TELEGRAM_BOT_TOKEN` and `TELEGRAM_MANAGER_CHAT_ID`. Everyone in the manager chat can press the buttons. `MANAGER_LOCALE` switches alerts between `en`, `uk` and `ru`. For a public server set `TELEGRAM_MODE=webhook` and `TELEGRAM_WEBHOOK_SECRET`, then run `docker compose exec app php artisan telegram:webhook`.
 - **Email:** set the `IMAP_*`, `SMTP_*` and `MAIL_FROM_ADDRESS` variables. Real SMTP servers must support TLS.
 - **Before going public:** change `ADMIN_PASSWORD` and `DB_PASSWORD` before the first start, set `DEMO_MODE=false`, and put the panel behind HTTPS with `SESSION_SECURE_COOKIE=true`.
@@ -95,7 +97,7 @@ The workflow is imported and published automatically. The first start can take t
 | Size here | 32 nodes, 7 of them with JavaScript | about 1,900 lines of PHP plus the panel |
 | Changing a step | drag, connect, publish | edit, test, deploy |
 | Seeing what happened | every run is visible on the canvas | event history in the lead card, logs |
-| Automated tests | none for single nodes, only end to end | 45 backend and 9 frontend tests on every push |
+| Automated tests | none for single nodes, only end to end | 45 backend and 14 frontend tests on every push |
 | Failure in the middle | a run stops, and somebody has to restart it | the queue retries, stuck leads are picked up again |
 | Limits met here | the email node cannot set `Auto-Submitted` | everything has to be written |
 | Panel for managers | has to be added separately | included |

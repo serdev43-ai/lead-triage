@@ -1,5 +1,7 @@
 # Lead Triage
 
+[![CI](https://github.com/serdev43-ai/lead-triage/actions/workflows/ci.yml/badge.svg)](https://github.com/serdev43-ai/lead-triage/actions/workflows/ci.yml)
+
 [In English](README.md)
 
 Запити з форми на сайті, email і Telegram потрапляють в один список. LLM сортує їх, клієнт за лічені секунди отримує відповідь своєю мовою, а менеджера система турбує лише тоді, коли справа термінова.
@@ -77,7 +79,7 @@ flowchart LR
 
 Скопіюйте `.env.example` у `.env`, заповніть потрібне і знову виконайте `docker compose up -d`. Кожну частину можна перемкнути окремо.
 
-- **Claude:** `LLM_DRIVER=claude` і `ANTHROPIC_API_KEY`. Модель за замовчуванням — `claude-opus-5-6`. Вона вимагає 30-денного зберігання даних на боці Anthropic; якщо це не підходить, вкажіть іншу модель в `ANTHROPIC_MODEL`.
+- **Claude:** `LLM_DRIVER=claude` і `ANTHROPIC_API_KEY`. Модель за замовчуванням — `claude-haiku-5-5`: дешева й швидка, створена для класифікації та витягування даних. Іншу модель можна вказати в `ANTHROPIC_MODEL`.
 - **Telegram:** створіть бота через @BotFather, задайте `TELEGRAM_BOT_TOKEN` і `TELEGRAM_MANAGER_CHAT_ID`. Кнопки може натискати кожен учасник чату менеджерів. `MANAGER_LOCALE` перемикає мову сповіщень: `en`, `uk` або `ru`. Для публічного сервера задайте `TELEGRAM_MODE=webhook` і `TELEGRAM_WEBHOOK_SECRET`, а потім виконайте `docker compose exec app php artisan telegram:webhook`.
 - **Email:** змінні `IMAP_*`, `SMTP_*` і `MAIL_FROM_ADDRESS`. Справжній SMTP-сервер має підтримувати TLS.
 - **Перед публікацією:** змініть `ADMIN_PASSWORD` і `DB_PASSWORD` до першого запуску, задайте `DEMO_MODE=false`, поставте панель за HTTPS і ввімкніть `SESSION_SECURE_COOKIE=true`.
@@ -95,7 +97,7 @@ Workflow імпортується і публікується автоматич
 | Обсяг тут | 32 вузли, 7 із них із JavaScript | близько 1900 рядків PHP і панель |
 | Зміна кроку | перетягнути, з’єднати, опублікувати | змінити, протестувати, розгорнути |
 | Що саме сталося | кожен запуск видно на схемі | історія подій у картці, логи |
-| Автотести | для окремих вузлів немає, лише наскрізні | 45 тестів backend і 9 frontend на кожен push |
+| Автотести | для окремих вузлів немає, лише наскрізні | 45 тестів backend і 14 frontend на кожен push |
 | Збій посередині | запуск зупиняється, його треба перезапустити | черга повторює, завислі заявки підхоплюються знову |
 | Обмеження, на які натрапили | вузол email не вміє задати `Auto-Submitted` | усе треба писати самому |
 | Панель для менеджерів | треба додавати окремо | є |

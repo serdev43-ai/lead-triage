@@ -29,7 +29,7 @@ x-backend: &backend
     SESSION_SECURE_COOKIE: ${SESSION_SECURE_COOKIE:-false}
     LLM_DRIVER: ${LLM_DRIVER:-mock}
     ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
-    ANTHROPIC_MODEL: ${ANTHROPIC_MODEL:-claude-opus-5-6}
+    ANTHROPIC_MODEL: ${ANTHROPIC_MODEL:-claude-haiku-5-5}
     TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN:-}
     TELEGRAM_MANAGER_CHAT_ID: ${TELEGRAM_MANAGER_CHAT_ID:-}
     TELEGRAM_MODE: ${TELEGRAM_MODE:-polling}
@@ -201,7 +201,7 @@ services:
       # Lets the workflow read the settings below. There are no secrets among them.
       N8N_BLOCK_ENV_ACCESS_IN_NODE: "false"
       LLM_DRIVER: ${LLM_DRIVER:-mock}
-      ANTHROPIC_MODEL: ${ANTHROPIC_MODEL:-claude-opus-5-6}
+      ANTHROPIC_MODEL: ${ANTHROPIC_MODEL:-claude-haiku-5-5}
       ANTHROPIC_BASE_URL: ${ANTHROPIC_BASE_URL:-https://api.anthropic.com}
       N8N_TELEGRAM_MANAGER_CHAT_ID: ${N8N_TELEGRAM_MANAGER_CHAT_ID:-}
       N8N_MAIL_USERNAME: n8n@example.test
